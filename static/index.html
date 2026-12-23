@@ -10,30 +10,9 @@
 </head>
 <body>
   <div id="app-shell" class="app-shell">
-    <!-- Barra superior limpa, sem repetição do título da janela -->
+    <!-- Barra superior alinhada à área de trabalho -->
     <header class="topbar">
       <div class="topbar-left">
-        <div class="brand-lockup" title="Escala de Auxiliares (Orall10)">
-          <svg class="brand-emblem" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
-            <defs>
-              <linearGradient id="top-swoosh" x1="8" y1="42" x2="58" y2="22" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#22C4FF" />
-                <stop offset="55%" stop-color="#009EE3" />
-                <stop offset="100%" stop-color="#0077B6" />
-              </linearGradient>
-            </defs>
-            <circle cx="32" cy="32" r="20" fill="none" stroke="#64748B" stroke-width="9.5" />
-            <circle cx="32" cy="32" r="20" fill="none" stroke="#F8FAFC" stroke-width="7" />
-            <path
-              d="M7 35 C19 45, 41 40, 57 21 C46 39, 24 48, 7 35 Z"
-              fill="url(#top-swoosh)"
-              stroke="#005F94"
-              stroke-width="1.2"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </div>
-
         <div class="month-switcher" role="group" aria-label="Navegação de mês">
           <button type="button" id="btn-prev-month" class="btn btn-icon" title="Mês anterior" aria-label="Mês anterior">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -105,9 +84,7 @@
       </div>
     </header>
 
-    <!-- Área de trabalho -->
-    <div class="workspace">
-      <!-- Trilho lateral do mês -->
+      <!-- Trilho lateral do mês (altura total) -->
       <aside class="month-rail" aria-label="Dias do mês">
         <div class="rail-header">
           <div class="rail-summary" id="rail-summary">Carregando mês...</div>
@@ -210,7 +187,6 @@
           Dica: digite as primeiras letras do nome e use <kbd>Enter</kbd> ou <kbd>Tab</kbd> para avançar rápido. Os nomes são salvos automaticamente em MAIÚSCULAS.
         </p>
       </main>
-    </div>
   </div>
 
   <!-- Autocomplete flutuante -->
