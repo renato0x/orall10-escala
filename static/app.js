@@ -274,6 +274,22 @@ function renderMonthRail() {
     return;
   }
 
+  // Calcula o número e intervalo de cada semana do mês para manter consistência com "Repetir semana"
+  const monthWeeks = groupMonthIntoWeeks(state.monthData);
+  const weekByDate = new Map();
+  monthWeeks.forEach((w, idx) => {
+    const startDay = Number(w.weekStart.split("-")[2]);
+    const endDay = Number(w.weekEnd.split("-")[2]);
+    const rangeLabel = startDay === endDay ? `${startDay}` : `${startDay} a ${endDay}`;
+    const info = { num: idx + 1, label: `Semana ${idx + 1} (${rangeLabel})` };
+    for (const d of days) {
+      if (d.date >= w.weekStart && d.date <= w.weekEnd) {
+        weekByDate.set(d.date, info);
+      }
+    }
+  });
+
+  let lastWeekNum = null;
   listEl.innerHTML = filtered
     .map((day) => {
       const dayNum = Number(day.date.split("-")[2]);
@@ -282,6 +298,14 @@ function renderMonthRail() {
       const isSelected = day.date === state.selectedDate;
       const isOff = day.status === "off";
       const filled = !isOff && isDayCustomized(day);
+
+      const weekInfo = weekByDate.get(day.date);
+      let weekHeaderHtml = "";
+      if (weekInfo && weekInfo.num !== lastWeekNum) {
+        const isFirst = lastWeekNum === null;
+        lastWeekNum = weekInfo.num;
+        weekHeaderHtml = `<div class="week-divider ${isFirst ? "is-first" : ""}">${escapeHtml(weekInfo.label)}</div>`;
+      }
 
       const classes = ["day-item"];
       if (isSelected) classes.push("is-selected");
@@ -299,7 +323,7 @@ function renderMonthRail() {
         rightHtml += `<span class="day-status-icon" title="Em branco" aria-label="Em branco">&ndash;</span>`;
       }
 
-      return `
+      return `${weekHeaderHtml}
         <button type="button" class="${classes.join(" ")}" data-select-date="${day.date}">
           <span class="day-item-left">
             <span class="day-num">${dayNum}</span>
@@ -1405,25 +1429,6 @@ function bindGlobalEvents() {
   document.getElementById("btn-publish-samba").addEventListener("click", publishToSamba);
   document.getElementById("btn-open-print").addEventListener("click", openPrintDialog);
   document.getElementById("btn-open-settings").addEventListener("click", () => openSettingsDialog("samba"));
-
-  const fsBtn = document.getElementById("btn-fullscreen");
-  const fsLabel = document.getElementById("fullscreen-label");
-  fsBtn.addEventListener("click", async () => {
-    try {
-      if (!document.fullscreenElement) {
-        await document.documentElement.requestFullscreen();
-      } else {
-        await document.exitFullscreen();
-      }
-    } catch {
-      // ignora se navegador bloquear
-    }
-  });
-  document.addEventListener("fullscreenchange", () => {
-    const active = Boolean(document.fullscreenElement);
-    fsLabel.textContent = active ? "Sair tela cheia" : "Tela cheia";
-    fsBtn.classList.toggle("is-active", active);
-  });
 
   document.getElementById("select-print-left").addEventListener("change", renderPrintPreview);
   document.getElementById("select-print-right").addEventListener("change", renderPrintPreview);
