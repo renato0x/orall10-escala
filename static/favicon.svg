@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="orall-swoosh" x1="8" y1="42" x2="58" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22C4FF" />
+      <stop offset="55%" stop-color="#009EE3" />
+      <stop offset="100%" stop-color="#0077B6" />
+    </linearGradient>
+    <linearGradient id="orall-ring" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DCE4EC" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1F2933" />
+  <circle cx="32" cy="32" r="18" fill="none" stroke="url(#orall-ring)" stroke-width="7.5" />
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" />
+  <path
+    d="M10 34.5 C21 43.5, 40 39.5, 54 22.5 C44.5 38.5, 25 46.5, 10 34.5 Z"
+    fill="url(#orall-swoosh)"
+    stroke="#006699"
+    stroke-width="1"
+    stroke-linejoin="round"
+  />
+</svg>

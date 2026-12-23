@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escala de Auxiliares (Orall10)</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="stylesheet" href="/static/font.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Barra superior limpa, sem repetição do título da janela -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-lockup" title="Escala de Auxiliares (Orall10)">
+          <svg class="brand-emblem" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="top-swoosh" x1="8" y1="42" x2="58" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22C4FF" />
+                <stop offset="55%" stop-color="#009EE3" />
+                <stop offset="100%" stop-color="#0077B6" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="20" fill="none" stroke="#64748B" stroke-width="9.5" />
+            <circle cx="32" cy="32" r="20" fill="none" stroke="#F8FAFC" stroke-width="7" />
+            <path
+              d="M7 35 C19 45, 41 40, 57 21 C46 39, 24 48, 7 35 Z"
+              fill="url(#top-swoosh)"
+              stroke="#005F94"
+              stroke-width="1.2"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <div class="month-switcher" role="group" aria-label="Navegação de mês">
+          <button type="button" id="btn-prev-month" class="btn btn-icon" title="Mês anterior" aria-label="Mês anterior">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <div class="month-select-group">
+            <select id="select-month" class="select-compact" aria-label="Mês"></select>
+            <select id="select-year" class="select-compact" aria-label="Ano"></select>
+          </div>
+          <button type="button" id="btn-next-month" class="btn btn-icon" title="Próximo mês" aria-label="Próximo mês">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="sync-status" class="status-pill status-neutral" aria-live="polite">
+          Salvo localmente
+        </span>
+
+        <button type="button" id="btn-open-team" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Equipe</span>
+        </button>
+
+        <button type="button" id="btn-open-print" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>Imprimir (2 dias)</span>
+        </button>
+
+        <button type="button" id="btn-publish-samba" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+            <polyline points="17 21 17 13 7 13 7 21" />
+            <polyline points="7 3 7 8 15 8" />
+          </svg>
+          <span>Salvar no Servidor (.xlsx)</span>
+        </button>
+
+        <button type="button" id="btn-fullscreen" class="btn btn-ghost" title="Alternar tela cheia (F11)" aria-label="Alternar tela cheia">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+          <span id="fullscreen-label">Tela cheia</span>
+        </button>
+
+        <button type="button" id="btn-open-settings" class="btn btn-ghost" title="Configurações técnicas do servidor Samba e setores (TI)" aria-label="Configurações de TI">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Config. TI</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Área de trabalho -->
+    <div class="workspace">
+      <!-- Trilho lateral do mês -->
+      <aside class="month-rail" aria-label="Dias do mês">
+        <div class="rail-header">
+          <div class="rail-summary" id="rail-summary">Carregando mês...</div>
+          <div class="rail-batch-actions">
+            <button type="button" id="btn-repeat-week" class="btn-rail" title="Repetir uma semana já montada para todo o restante do mês">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9" />
+                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                <polyline points="7 23 3 19 7 15" />
+                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+              </svg>
+              <span>Repetir semana no mês</span>
+            </button>
+          </div>
+          <div class="rail-filter-row">
+            <button type="button" class="filter-chip is-active" data-filter="all">Todos</button>
+            <button type="button" class="filter-chip" data-filter="active">Ativos</button>
+            <button type="button" class="filter-chip" data-filter="alerts">Alertas</button>
+          </div>
+        </div>
+
+        <nav id="day-list" class="day-list" aria-label="Lista de dias do mês"></nav>
+
+        <footer class="rail-footer">
+          <span class="credit-text">Desenvolvido por <strong>Renato</strong> (Suporte TI)</span>
+          <a
+            href="https://github.com/renato0x/orall10-escala"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="credit-link"
+            aria-label="Repositório no GitHub (abre em nova janela)"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </footer>
+      </aside>
+
+      <!-- Editor principal -->
+      <main class="editor-stage" id="editor-stage">
+        <div class="day-toolbar">
+          <div class="day-status-controls">
+            <button type="button" id="btn-toggle-off" class="btn btn-sm btn-outline">
+              Marcar como Sem Expediente
+            </button>
+            <input
+              type="text"
+              id="input-day-note"
+              class="input-note"
+              aria-label="Motivo do dia sem expediente"
+              placeholder="Motivo (ex.: Feriado)"
+              maxlength="40"
+              hidden
+            />
+          </div>
+
+          <div class="day-tools">
+            <button type="button" id="btn-view-mode" class="btn btn-sm btn-outline" title="Alternar entre edição de 1 dia e visualização lado a lado de 2 dias">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <line x1="12" y1="4" x2="12" y2="20" />
+              </svg>
+              <span id="view-mode-label">Lado a lado (2 dias)</span>
+            </button>
+
+            <button type="button" id="btn-copy-prev" class="btn btn-sm btn-outline">
+              Copiar dia anterior
+            </button>
+            <button type="button" id="btn-copy-from" class="btn btn-sm btn-outline">
+              Copiar de...
+            </button>
+            <button type="button" id="btn-clear-day" class="btn btn-sm btn-danger-ghost">
+              Limpar dia
+            </button>
+          </div>
+        </div>
+
+        <!-- Banner de feedback / avisos operacionais -->
+        <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- Folha de edição (1 dia ou 2 dias lado a lado) -->
+        <div id="sheets-container" class="sheets-container"></div>
+
+        <!-- Painel de alertas de conflito -->
+        <section id="conflicts-panel" class="conflicts-panel" aria-label="Alertas da escala" hidden>
+          <div class="conflicts-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <strong>Avisos neste dia (não impedem o salvamento)</strong>
+          </div>
+          <ul id="conflicts-list" class="conflicts-list"></ul>
+        </section>
+
+        <p class="keyboard-hint">
+          Dica: digite as primeiras letras do nome e use <kbd>Enter</kbd> ou <kbd>Tab</kbd> para avançar rápido. Os nomes são salvos automaticamente em MAIÚSCULAS.
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <!-- Autocomplete flutuante -->
+  <div id="autocomplete-popover" class="autocomplete-popover" role="listbox" hidden></div>
+
+  <!-- Toast flutuante para feedback imediato -->
+  <div id="floating-toast" class="floating-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Modal: Copiar de outro dia -->
+  <dialog id="dialog-copy-from" class="modal-dialog modal-sm">
+    <div class="modal-header">
+      <h2 class="ts-title">Copiar escala de outro dia</h2>
+      <button type="button" class="btn-close" data-close-dialog="dialog-copy-from" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="modal-body">
+      <label class="field-label" for="select-copy-source">Escolha o dia de origem:</label>
+      <select id="select-copy-source" class="input-field"></select>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-close-dialog="dialog-copy-from">Cancelar</button>
+      <button type="button" id="btn-confirm-copy-from" class="btn btn-primary">Copiar para este dia</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Repetir semana no mês (fluxo direto e intuitivo) -->
+  <dialog id="dialog-repeat-week" class="modal-dialog modal-sm">
+    <div class="modal-header">
+      <h2 class="ts-title">Repetir uma semana para o mês todo</h2>
+      <button type="button" class="btn-close" data-close-dialog="dialog-repeat-week" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc">
+        Preencha uma semana normal e escolha-a abaixo: o sistema copia Segunda para todas as Segundas, Terça para todas as Terças, e assim por diante até Sábado (pulando domingos e feriados).
+      </p>
+      <div class="field-group">
+        <label class="field-label" for="select-source-week">Qual semana já preenchida você quer repetir?</label>
+        <select id="select-source-week" class="input-field"></select>
+      </div>
+      <p id="repeat-week-preview" class="help-text"></p>
+      <label class="checkbox-row">
+        <input type="checkbox" id="chk-overwrite-filled" />
+        <span>Substituir dias que já foram preenchidos manualmente</span>
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-close-dialog="dialog-repeat-week">Cancelar</button>
+      <button type="button" id="btn-confirm-repeat-week" class="btn btn-primary">Repetir no mês</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Equipe da Clínica (acesso diário para a auxiliar) -->
+  <dialog id="dialog-team" class="modal-dialog">
+    <div class="modal-header">
+      <h2 class="ts-title">Equipe da Clínica (Profissionais e Auxiliares)</h2>
+      <button type="button" class="btn-close" data-close-dialog="dialog-team" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc">Adicione novos nomes ou ajuste quem atende e quem auxilia. Isso atualiza a lista sugerida na grade.</p>
+      <div class="add-person-bar">
+        <div class="field-group">
+          <label class="field-label" for="team-new-name">Nome completo ou curto</label>
+          <input type="text" id="team-new-name" class="input-field" placeholder="Ex.: MARIANA" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="team-new-role">Função</label>
+          <select id="team-new-role" class="input-field select-role">
+            <option value="auxiliar">Auxiliar</option>
+            <option value="profissional">Profissional (Dentista)</option>
+            <option value="ambos">Ambos</option>
+          </select>
+        </div>
+        <button type="button" id="btn-add-person-team" class="btn btn-primary btn-align-end">Adicionar</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="team-people-search">Buscar na equipe</label>
+        <input type="search" id="team-people-search" class="input-field" placeholder="Digite para filtrar nomes..." />
+      </div>
+      <div id="team-people-list" class="settings-list"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-close-dialog="dialog-team">Fechar</button>
+      <button type="button" id="btn-save-team" class="btn btn-primary">Salvar Equipe</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Impressão (2 dias lado a lado em A4) -->
+  <dialog id="dialog-print" class="modal-dialog modal-lg">
+    <div class="modal-header">
+      <h2 class="ts-title">Imprimir Escala: Folha A4 Deitada (2 dias)</h2>
+      <button type="button" class="btn-close" data-close-dialog="dialog-print" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="print-controls-row">
+        <div class="field-group">
+          <label class="field-label" for="select-print-left">Dia da esquerda</label>
+          <select id="select-print-left" class="input-field"></select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="select-print-right">Dia da direita</label>
+          <select id="select-print-right" class="input-field"></select>
+        </div>
+        <button type="button" id="btn-print-today-pair" class="btn btn-secondary btn-sm-align">
+          Usar Hoje + Próximo dia
+        </button>
+      </div>
+      <div id="print-preview-frame" class="print-preview-frame"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-close-dialog="dialog-print">Fechar</button>
+      <button type="button" id="btn-execute-print" class="btn btn-primary">Imprimir A4 Deitado</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Configurações Técnicas do Servidor / TI (protegido contra edição acidental) -->
+  <dialog id="dialog-settings" class="modal-dialog modal-lg">
+    <div class="modal-header">
+      <h2 class="ts-title">Configurações do Servidor Samba e Grade (TI)</h2>
+      <button type="button" class="btn-close" data-close-dialog="dialog-settings" aria-label="Fechar">&times;</button>
+    </div>
+
+    <div id="ti-lock-banner" class="ti-lock-banner">
+      <div class="ti-lock-text">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span>Protegido contra alterações acidentais. A clínica usa um único arquivo .xlsx no Samba e uma grade fixa de setores.</span>
+      </div>
+      <button type="button" id="btn-unlock-ti" class="btn btn-sm btn-secondary">Desbloquear ajustes de TI</button>
+    </div>
+
+    <div class="settings-tabs" role="tablist">
+      <button type="button" class="tab-btn is-active" data-tab="samba" role="tab" aria-selected="true">Servidor (.xlsx)</button>
+      <button type="button" class="tab-btn" data-tab="sectors" role="tab" aria-selected="false">Setores da Grade</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Tab Samba -->
+      <div class="tab-panel is-active" data-tab-panel="samba">
+        <div class="field-group">
+          <label class="field-label" for="cfg-samba-path">Caminho único da planilha .xlsx no servidor Samba</label>
+          <div class="input-action-row">
+            <input type="text" id="cfg-samba-path" class="input-field" placeholder="Ex.: \\servidor\escala\Escala.xlsx ou Z:\Escala.xlsx" />
+            <button type="button" id="btn-test-samba" class="btn btn-secondary">Testar caminho</button>
+          </div>
+          <p id="samba-test-result" class="help-text"></p>
+        </div>
+
+        <div class="settings-two-col">
+          <div class="field-group">
+            <label class="field-label" for="cfg-tab-format">Nome da aba mensal criada no Excel</label>
+            <select id="cfg-tab-format" class="input-field">
+              <option value="MM-YYYY">12-2026 (mês e ano em número)</option>
+              <option value="MMM-YYYY">DEZ-2026 (sigla e ano)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <span class="field-label">Dias gerados em novos meses</span>
+            <label class="checkbox-row">
+              <input type="checkbox" id="cfg-include-saturday" />
+              <span>Incluir Sábados como dias ativos por padrão</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Setores -->
+      <div class="tab-panel" data-tab-panel="sectors">
+        <p class="help-text">A ordem abaixo define as linhas fixas da escala, da impressão e do Excel. Só altere se o layout físico da clínica mudar.</p>
+        <div id="cfg-sectors-list" class="settings-list"></div>
+        <div class="sectors-footer-actions">
+          <button type="button" id="btn-add-sector-row" class="btn btn-secondary btn-sm">+ Adicionar linha de setor</button>
+          <button type="button" id="btn-add-separator-row" class="btn btn-secondary btn-sm">+ Adicionar separador em branco</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-close-dialog="dialog-settings">Fechar</button>
+      <button type="button" id="btn-save-settings" class="btn btn-primary" disabled>Salvar Configurações de TI</button>
+    </div>
+  </dialog>
+
+  <!-- Área exclusiva de impressão A4 Paisagem -->
+  <div id="print-area" class="print-area" aria-hidden="true"></div>
+
+  <script defer src="/static/app.js"></script>
+</body>
+</html>

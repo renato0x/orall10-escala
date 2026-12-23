@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+*.tmp
+~$*.xlsx
+.agents/
+skills-lock.json
+.impeccable/
+.unslop-anything/
+.taste-skill/
