@@ -27,7 +27,7 @@ from .models import (
     WeekdayTemplateRequest,
 )
 from .storage import (
-    REPO_ROOT,
+    BUNDLE_ROOT,
     is_day_customized,
     load_config,
     load_or_create_month,
@@ -36,7 +36,7 @@ from .storage import (
     save_month,
 )
 
-STATIC_DIR = REPO_ROOT / "static"
+STATIC_DIR = BUNDLE_ROOT / "static"
 
 app = FastAPI(title="Escala de Auxiliares — Orall10", version="1.0.0")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")

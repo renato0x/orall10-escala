@@ -6,6 +6,7 @@ import calendar
 import datetime as dt
 import json
 import os
+import sys
 from pathlib import Path
 from typing import Iterable
 
@@ -18,7 +19,14 @@ from .models import (
     SlotValue,
 )
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+if getattr(sys, "frozen", False):
+    BUNDLE_ROOT = Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent))
+    APP_ROOT = Path(sys.executable).resolve().parent
+else:
+    BUNDLE_ROOT = Path(__file__).resolve().parent.parent
+    APP_ROOT = BUNDLE_ROOT
+
+REPO_ROOT = APP_ROOT
 
 
 def get_data_dir() -> Path:
@@ -26,7 +34,7 @@ def get_data_dir() -> Path:
     env_dir = os.environ.get("ORALL10_DATA_DIR")
     if env_dir:
         return Path(env_dir)
-    return REPO_ROOT / "data"
+    return APP_ROOT / "data"
 
 
 def build_default_sectors() -> list[SectorRowConfig]:

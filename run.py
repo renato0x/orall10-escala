@@ -15,12 +15,15 @@ from pathlib import Path
 
 import uvicorn
 
+from app.main import app as fastapi_app
+from app.storage import APP_ROOT
+
 
 def _ensure_stdio() -> None:
-    """Garante stdout/stderr válidos ao rodar via pythonw.exe no Windows."""
+    """Garante stdout/stderr válidos ao rodar via pythonw.exe ou executável congelado."""
     if sys.stdout is not None and sys.stderr is not None:
         return
-    log_dir = Path(__file__).resolve().parent / "data"
+    log_dir = APP_ROOT / "data"
     try:
         log_dir.mkdir(parents=True, exist_ok=True)
         log_handle = open(log_dir / "app.log", "a", encoding="utf-8", buffering=1)
@@ -71,7 +74,7 @@ def _open_window(url: str, delay: float = 0.8) -> None:
         time.sleep(delay)
     browser = _find_app_browser()
     if browser:
-        profile_dir = Path(__file__).resolve().parent / "data" / ".app-profile"
+        profile_dir = APP_ROOT / "data" / ".app-profile"
         profile_dir.mkdir(parents=True, exist_ok=True)
         try:
             subprocess.Popen(
@@ -102,7 +105,7 @@ def main() -> None:
     print(f"Iniciando Escala de Auxiliares (Orall10) em {url}")
     threading.Thread(target=_open_window, args=(url,), daemon=True).start()
     uvicorn.run(
-        "app.main:app",
+        fastapi_app,
         host="127.0.0.1",
         port=port,
         log_level="warning",
